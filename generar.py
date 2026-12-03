@@ -175,15 +175,19 @@ def main() -> int:
             if not faltan(resultados):
                 break
 
-    secciones, avisos = [], []
+    secciones, avisos, notas = [], [], []
     celebracion = ""
     for clave in orden:
         sec, cel, aviso = resultados[clave]
         if sec is not None:
             secciones.append(sec)
+            if sec.nota:
+                notas.append(sec.nota)
             celebracion = celebracion or cel
             marca = "⚠️" if aviso else "✅"
             resumen(f"- {marca} {sec.titulo} ({len(fuentes.texto_plano(sec.bloques))} caracteres)")
+            if sec.nota:
+                resumen(f"  ℹ️ {sec.nota}")
         if aviso:
             avisos.append(aviso)
             if sec is None:
@@ -225,7 +229,7 @@ def main() -> int:
         resumen(f"📨 Enviado a {destino[:3]}…@{destino.split('@')[-1]}")
         ESTADO.parent.mkdir(exist_ok=True)
         ESTADO.write_text(d.isoformat() + (" parcial" if avisos else "") + "\n")
-        anotar(d, "incompleto" if avisos else "completo", avisos, enviar)
+        anotar(d, "incompleto" if avisos else "completo", avisos + notas, enviar)
 
     # Si faltó alguna parte, la ejecución termina en error para que GitHub te avise por correo.
     return 2 if avisos else 0

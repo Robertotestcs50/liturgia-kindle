@@ -44,6 +44,7 @@ class Seccion:
     subtitulo: str = ""   # p. ej. referencia del evangelio
     datos: dict = field(default_factory=dict)  # celebración, semana del salterio…
     apartados: list = field(default_factory=list)  # [(ancla, título)] para el índice
+    nota: str = ""        # observación para el diario (p. ej. de qué fuente salió)
 
 
 def fecha_larga(d: dt.date) -> str:
@@ -317,25 +318,85 @@ def celebracion_del_dia(post: dict, d: dt.date) -> str:
 def lecturas(d: dt.date) -> tuple[Seccion, str, str]:
     """Lecturas de la misa del día. Devuelve (sección, celebración, aviso).
 
-    Si algún día la web cambiara de forma y no se pudieran separar todas las
-    lecturas, se entrega al menos el Evangelio y se devuelve un aviso.
+    Plan A: la Archidiócesis de Madrid (Leccionario de España, completo).
+    Plan B: Salmodiando, si la web de Madrid no responde o no se entiende
+            (lecturas completas, presentadas de forma más sencilla).
+    Plan C: solo el Evangelio de la web de Madrid, con aviso.
     """
-    post = _post_del_dia(d)
-    html = post["content"]["rendered"]
-    origen = post.get("link", API_MADRID)
-    celebracion = celebracion_del_dia(post, d)
+    post, error_madrid = None, None
     try:
-        bloques, apartados = procesar_lecturas(html)
-        aviso = ""
+        post = _post_del_dia(d)
+        bloques, apartados = procesar_lecturas(post["content"]["rendered"])
+        sec = Seccion("lecturas", "Lecturas del día", bloques, post.get("link", API_MADRID))
+        sec.apartados = apartados
+        return sec, celebracion_del_dia(post, d), ""
     except FuenteError as e:
-        bloques, _ = procesar_evangelio(html)
-        apartados = []
-        aviso = f"Hoy solo se pudo preparar el Evangelio, no el resto de lecturas ({e})."
-        bloques.insert(0, Bloque(lineas=[[Trozo(
-            "Hoy no se pudieron preparar las demás lecturas; aquí tienes el Evangelio.")]], clase="nota"))
-    sec = Seccion("lecturas", "Lecturas del día", bloques, origen)
-    sec.apartados = apartados
-    return sec, celebracion, aviso
+        error_madrid = e
+
+    # Plan B
+    try:
+        sec = lecturas_salmodiando(d)
+        sec.nota = f"Lecturas de Salmodiando: la web de la Archidiócesis de Madrid falló ({error_madrid})."
+        sec.bloques.insert(0, Bloque(lineas=[[Trozo(
+            "Hoy las lecturas vienen de Salmodiando, porque la web de la Archidiócesis "
+            "de Madrid no estaba disponible. En los días de santos pueden ser las lecturas "
+            "propias de la memoria en lugar de las del día.")]], clase="nota"))
+        celebracion = celebracion_del_dia(post, d) if post else sec.datos.get("celebracion", "")
+        return sec, celebracion, ""
+    except FuenteError as e:
+        error_salmodiando = e
+
+    # Plan C
+    if post is None:
+        raise FuenteError(f"Madrid: {error_madrid}; Salmodiando: {error_salmodiando}")
+    bloques, _ = procesar_evangelio(post["content"]["rendered"])
+    bloques.insert(0, Bloque(lineas=[[Trozo(
+        "Hoy no se pudieron preparar las demás lecturas; aquí tienes el Evangelio.")]], clase="nota"))
+    sec = Seccion("lecturas", "Lecturas del día", bloques, post.get("link", API_MADRID))
+    aviso = (f"Hoy solo se pudo preparar el Evangelio, no el resto de lecturas "
+             f"(Madrid: {error_madrid}; Salmodiando: {error_salmodiando}).")
+    return sec, celebracion_del_dia(post, d), aviso
+
+
+URL_LECTURAS_SALMODIANDO = "https://salmodiando.es/lecturas-hoy/"
+
+
+def lecturas_salmodiando(d: dt.date) -> Seccion:
+    r = descargar(URL_LECTURAS_SALMODIANDO, params={"fecha": d.isoformat()})
+    sec = Seccion("lecturas", "Lecturas del día", [], r.url)
+    sec.bloques, sec.apartados = procesar_lecturas_salmodiando(r.text, d)
+    sec.datos = datos_del_dia(r.text)
+    return sec
+
+
+def procesar_lecturas_salmodiando(html: str, d: dt.date) -> tuple[list[Bloque], list[tuple[str, str]]]:
+    """Lecturas tal como las da Salmodiando: «Primera lectura», «Salmo
+    responsorial», «Segunda lectura», «Evangelio», cada una con su cita."""
+    soup = BeautifulSoup(html, "lxml")
+    _comprobar_fecha(soup, d)
+    cont = soup.select_one("article.prayer")
+    if cont is None:
+        raise FuenteError("Salmodiando: no encuentro las lecturas en la página")
+    bloques: list[Bloque] = []
+    apartados: list[tuple[str, str]] = []
+    for b in html_a_bloques(cont):
+        t = normal(b.texto())
+        if len(b.lineas) == 1 and re.match(
+                rf"^((({_ORDINALES}) )?lectura|salmo responsorial|salmo|evangelio|aleluya|secuencia|"
+                r"versiculo antes del evangelio|aclamacion antes del evangelio)\.?$", t):
+            b.clase = "seccion"
+            b.ancla = f"l{len(apartados) + 1}"
+            apartados.append((b.ancla, _frase(b.texto())))
+            b.lineas = [[Trozo(_frase(b.texto()))]]
+        elif b.clase == "salmo":
+            b.clase = "ref"  # la cita de cada lectura
+        bloques.append(b)
+    nombres = [normal(x) for _, x in apartados]
+    if "evangelio" not in nombres or not any("lectura" in x for x in nombres):
+        raise FuenteError("Salmodiando: faltan la primera lectura o el Evangelio")
+    if len(texto_plano(bloques)) < 600:
+        raise FuenteError("Salmodiando: las lecturas son demasiado cortas")
+    return bloques, apartados
 
 
 # --------------------------------------------------------------------------

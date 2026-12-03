@@ -231,6 +231,75 @@ def test_plan_b_solo_evangelio():
     assert refs and "Palabra del Señor" in texto_plano(bloques)
 
 
+LECTURAS_SALMODIANDO = """<html><body>
+<section class="day-hero"><div class="celebration">Miércoles de la XXXI semana</div></section>
+<script src="/hoy-pagina.js" data-fecha="2026-11-04"></script>
+<article class="prayer"><div class="rubric">Primera lectura</div>
+<div class="psalm-block"><div class="psalm-ref">Flp 2, 12-18: <em>Seguid actuando vuestra salvación</em></div>
+<div class="text">Queridos hermanos: Seguid actuando vuestra salvación con temor y temblor, porque es Dios
+quien activa en vosotros el querer y la actividad para realizar su designio de amor. Cualquier cosa
+que hagáis sea sin protestas ni discusiones, así seréis irreprochables y límpidos.</div></div>
+<div class="rubric">Salmo responsorial</div>
+<div class="psalm-block"><div class="psalm-ref">Sal 26, 1. 4. 13-14: <em>El Señor es mi luz</em></div>
+<div class="text">El Señor es mi luz y mi salvación,<br>¿a quién temeré? R.</div></div>
+<div class="rubric">Evangelio</div>
+<div class="psalm-block"><div class="psalm-ref">Lc 14, 25-33: <em>El que no renuncia a todos sus bienes</em></div>
+<div class="text">En aquel tiempo, mucha gente acompañaba a Jesús; él se volvió y les dijo: «Si alguno viene
+a mí y no pospone a su padre y a su madre, y a su mujer y a sus hijos, y a sus hermanos y a sus
+hermanas, e incluso a sí mismo, no puede ser discípulo mío».</div></div></article>
+</body></html>"""
+
+
+def test_tres_planes_para_las_lecturas():
+    """A: Madrid completo. B: Salmodiando si Madrid falla. C: solo el Evangelio."""
+    originales = (fuentes._post_del_dia, fuentes.lecturas_salmodiando)
+
+    def salmodiando_ok(d):
+        sec = fuentes.Seccion("lecturas", "Lecturas del día", [], "https://salmodiando.es/lecturas-hoy/")
+        sec.bloques, sec.apartados = fuentes.procesar_lecturas_salmodiando(LECTURAS_SALMODIANDO, d)
+        return sec
+
+    def salmodiando_mal(d):
+        raise fuentes.FuenteError("Salmodiando no responde")
+
+    def madrid(html):
+        return lambda d: {"content": {"rendered": html}, "link": "https://madrid",
+                          "_titulo": "04/11/2026 – Miércoles. San Carlos Borromeo"}
+
+    def madrid_caida(d):
+        raise fuentes.FuenteError("Madrid no responde")
+
+    try:
+        # A
+        fuentes._post_del_dia, fuentes.lecturas_salmodiando = madrid(LECTURAS_NUEVO), salmodiando_mal
+        sec, cel, aviso = fuentes.lecturas(D)
+        assert not aviso and sec.origen == "https://madrid" and len(sec.apartados) == 4
+        # B: Madrid caída -> Salmodiando completo, sin aviso de libro incompleto
+        fuentes._post_del_dia, fuentes.lecturas_salmodiando = madrid_caida, salmodiando_ok
+        sec, cel, aviso = fuentes.lecturas(D)
+        assert not aviso and "Salmodiando" in sec.nota
+        assert [t for _, t in sec.apartados] == ["Primera lectura", "Salmo responsorial", "Evangelio"]
+        assert "vienen de Salmodiando" in texto_plano(sec.bloques)
+        # B también si Madrid responde pero no se entiende (solo hay Evangelio)
+        solo = EVANGELIO[EVANGELIO.index("<p><strong>Evangelio"):]
+        fuentes._post_del_dia = madrid(solo)
+        assert not fuentes.lecturas(D)[2]
+        # C: Madrid incompleta y Salmodiando caída -> solo Evangelio, con aviso
+        fuentes.lecturas_salmodiando = salmodiando_mal
+        sec, cel, aviso = fuentes.lecturas(D)
+        assert "solo se pudo preparar el Evangelio" in aviso and "Palabra del Señor" in texto_plano(sec.bloques)
+        # Todo caído -> error claro
+        fuentes._post_del_dia = madrid_caida
+        try:
+            fuentes.lecturas(D)
+        except fuentes.FuenteError as e:
+            assert "Madrid" in str(e) and "Salmodiando" in str(e)
+        else:
+            raise AssertionError("sin ninguna fuente debía fallar")
+    finally:
+        fuentes._post_del_dia, fuentes.lecturas_salmodiando = originales
+
+
 def test_libro_completo(tmp_path=Path("/tmp")):
     secs = [
         fuentes.Seccion("sexta", "Sexta", fuentes.procesar_hora(PAGINA_HORA, "sexta", D), "https://x"),

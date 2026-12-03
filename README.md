@@ -220,6 +220,8 @@ No adelantes el primer intento a antes de medianoche: la web de las lecturas pub
 
 En cada ejecución de **Actions**, el **resumen** explica qué partes salieron bien (✅) y cuáles no (❌), y por qué.
 
+Además, el archivo **`estado/historial.txt`** del repositorio es un **diario de envíos**: cada línea dice a qué hora salió el libro, si llegó completo y, si faltó algo, por qué. Antes de enviar un libro incompleto, el programa vuelve a intentar la parte que falta durante unos minutos, porque muchas veces es solo un fallo pasajero de la web.
+
 ---
 
 ## ❓ Preguntas frecuentes
@@ -247,7 +249,7 @@ Mira en la pestaña **Actions** qué pasó ese día, o lanza el envío a mano co
 ## 🙏 De dónde salen los textos
 
 - **Liturgia de las Horas:** [Salmodiando](https://salmodiando.es), con los textos de la Liturgia de las Horas en uso en España.
-- **Lecturas de la misa:** [Oración y Liturgia](https://oracionyliturgia.archimadrid.org), de la Archidiócesis de Madrid, con el Leccionario de España.
+- **Lecturas de la misa:** [Oración y Liturgia](https://oracionyliturgia.archimadrid.org), de la Archidiócesis de Madrid, con el Leccionario de España. Si esa web fallara, las lecturas se toman de [Salmodiando](https://salmodiando.es/lecturas-hoy/), con una nota en el libro. Solo si fallan las dos te llega únicamente el Evangelio, con aviso.
 
 Este programa recoge los textos de esas webs cada día, con una única visita, para tu **oración personal**, y cita su procedencia al final de cada capítulo. No los publica. Solo guarda una copia, de forma privada en tu repositorio, para poder revisar qué pasó si algo falla. Por respeto a quienes tienen los derechos de estos textos, **mantén tu repositorio privado**. Antes de meter nada en el libro comprueba que la página es del día correcto y que cada oración trae todas sus partes. Así, si algo no cuadra, prefiere avisarte a darte un texto equivocado.
 
