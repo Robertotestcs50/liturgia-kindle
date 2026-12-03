@@ -44,7 +44,7 @@ concurrency:
 jobs:
   liturgia:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
 
@@ -96,12 +96,17 @@ jobs:
           if [ -n "$(git status --porcelain estado/)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            ENVIADO="$(git status --porcelain estado/ultimo_envio.txt)"
             git add estado/
-            if grep -q parcial estado/ultimo_envio.txt; then
+            if [ -z "$ENVIADO" ]; then
+              git commit -m "Registro: $(tail -n 1 estado/historial.txt | cut -c1-120)"
+            elif grep -q parcial estado/ultimo_envio.txt; then
               git commit -m "Enviada (incompleta) la liturgia del $(cut -d' ' -f1 estado/ultimo_envio.txt)"
             else
               git commit -m "Enviada la liturgia del $(cat estado/ultimo_envio.txt)"
             fi
-            git pull --rebase -q || true
-            git push
+            for i in 1 2 3; do
+              git pull --rebase -q -X theirs && git push && break
+              sleep 5
+            done
           fi

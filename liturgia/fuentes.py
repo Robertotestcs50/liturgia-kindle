@@ -392,112 +392,181 @@ def _bloque(texto: str, clase: str = "", titulo: bool = False) -> Bloque:
     return Bloque(lineas=[[Trozo(texto)]], clase=clase, titulo=titulo)
 
 
+# Etiquetas que ocupan una línea entera: «PRIMERA LECTURA», «EVANGELIO»,
+# «Salmo responsorial de la segunda lectura», «SECUENCIA»…
+_ORDINALES = "primera|segunda|tercera|cuarta|quinta|sexta|septima|octava|novena"
+_ETIQUETA_LECTURA = re.compile(rf"^(?:({_ORDINALES}) )?lectura\.?$|^epistola\.?$")
+_ETIQUETA_SALMO = re.compile(r"^salmo responsorial\b.*$|^salmo\.?$")
+_ETIQUETA_ACLAMACION = re.compile(
+    r"^(aleluya|versiculo antes del evangelio|aclamacion antes del evangelio|versiculo)\b[\s.:]*(.*)$"
+)
+# Línea con la cita de una lectura: «Lectura del libro de Isaías 26, 1-6».
+_REF_LECTURA = re.compile(
+    r"^(lectura|comienzo|conclusion|principio|lectura continuada) (del|de la|de los|de las)\b|"
+    r"^pasion de nuestro senor.*\bsegun\b"
+)
+
+
+def _es_respuesta(t: str) -> bool:
+    return bool(re.match(r"^(r\.|℟)", t))
+
+
 def procesar_lecturas(html: str) -> tuple[list[Bloque], list[tuple[str, str]]]:
-    """Todas las lecturas de la misa, tal como las publica la Archidiócesis de
-    Madrid: primera lectura, salmo, segunda lectura (domingos y fiestas),
-    secuencia (Pascua, Pentecostés), aleluya o versículo y Evangelio.
+    """Todas las lecturas de la misa: primera lectura, salmo, segunda lectura
+    (domingos y fiestas), secuencia (Pascua, Pentecostés), aleluya o versículo
+    y Evangelio.
+
+    Reconoce cada parte por su TEXTO, no por cómo la marca la web (negritas,
+    cursivas o clases internas), porque eso cambia: el 1-12-2026 la web de Madrid
+    sustituyó sus clases «Tit_…» por <strong>/<em> sin avisar. El texto litúrgico
+    («PRIMERA LECTURA», «Lectura del libro de…», «R. …», «Palabra del Señor»)
+    es lo que no cambia.
 
     Devuelve los bloques y la lista de apartados (ancla, título) para el índice.
     """
     soup = BeautifulSoup(html, "lxml")
     bloques: list[Bloque] = []
     apartados: list[tuple[str, str]] = []
-    en_evangelio = False
     ref_evangelio = ""
+    refs_vistas: set[str] = set()
     termina = False
+    # Qué cabecera se está leyendo: tras «PRIMERA LECTURA» viene el título y la
+    # cita; tras el salmo, su cita y la respuesta «R.». Así da igual que la web
+    # ponga la cabecera en un párrafo o en varios.
+    actual = ""            # "lectura", "evangelio", "salmo", "aclamacion", "secuencia"
+    falta_ref = False      # aún no ha salido la cita de la lectura actual
+    falta_resp = False     # aún no ha salido la «R.» del salmo o del aleluya
 
-    def seccion(texto: str):
+    def seccion(texto: str, tipo: str):
+        nonlocal actual, falta_ref, falta_resp
         ancla = f"l{len(apartados) + 1}"
         b = _bloque(texto, clase="seccion", titulo=True)
         b.ancla = ancla
         bloques.append(b)
         apartados.append((ancla, texto))
+        actual = tipo
+        falta_ref = tipo in ("lectura", "evangelio", "salmo", "aclamacion")
+        falta_resp = tipo in ("salmo", "aclamacion")
+
+    def cabecera_lectura(linea: str):
+        """Título o cita de una lectura (antes de empezar el texto)."""
+        nonlocal falta_ref, ref_evangelio
+        if _REF_LECTURA.match(normal(linea)):
+            if normal(linea) in refs_vistas:
+                return  # cita repetida (p. ej. tras «EVANGELIO (forma larga)»)
+            refs_vistas.add(normal(linea))
+            bloques.append(_bloque(linea, "ref"))
+            falta_ref = False
+            if actual == "evangelio" and not ref_evangelio:
+                ref_evangelio = linea
+        else:
+            bloques.append(_bloque(linea, "titulo"))
 
     for p in soup.find_all("p"):
         if p.find_parent("p") is not None:
             continue
-        lineas = _lineas_con_clase(p)
+        lineas = [t for _, t in _lineas_con_clase(p)]
         if not lineas:
             continue
-        clases = {c for c, _ in lineas}
-        textos = {c: t for c, t in reversed(lineas)}  # primera línea de cada clase
-        primera = normal(lineas[0][1])
+        n = [normal(t) for t in lineas]
+        primera = n[0]
 
-        if "Tit_Negro_Cur" in clases:
-            etiqueta = textos["Tit_Negro_Cur"]
-            n = normal(etiqueta)
-            if n.startswith("evangelio"):
-                if "forma breve" in n and ref_evangelio:
-                    break  # la forma breve ya está dentro de la larga (Ramos)
-                if "forma larga" in n:
-                    continue
-                en_evangelio = True
-                seccion("Evangelio")
-                if "Tit_Lectura" in textos:
-                    bloques.append(_bloque(textos["Tit_Lectura"], "titulo"))
-                if "Tit_Negro_Normal" in textos:
-                    ref_evangelio = textos["Tit_Negro_Normal"]
-                    bloques.append(_bloque(ref_evangelio, "ref"))
-            elif n.startswith("salmo"):
-                seccion(_frase(etiqueta))
-                if "Tit_Lectura" in textos:
-                    bloques.append(_bloque(textos["Tit_Lectura"], "ref"))
-                if "Tit_Negro_Normal" in textos:
-                    bloques.append(_bloque(textos["Tit_Negro_Normal"]))
-            else:
-                seccion(_frase(etiqueta))
-                if "Tit_Lectura" in textos:
-                    bloques.append(_bloque(textos["Tit_Lectura"], "titulo"))
-                if "Tit_Negro_Normal" in textos:
-                    bloques.append(_bloque(textos["Tit_Negro_Normal"], "ref"))
-            continue
-
-        if "Tit_Lectura" in clases:
-            cab = textos["Tit_Lectura"]
-            m = re.match(r"(?i)^(aleluya|vers[ií]culo(?: antes del evangelio)?|aclamaci[oó]n antes del evangelio)\b[\s.:]*(.*)$", cab)
-            respuesta = normal(textos.get("Tit_Negro_Normal", ""))
-            if m:
-                seccion("Aleluya" if m.group(1).lower() == "aleluya" else "Versículo antes del Evangelio")
-                if m.group(2).strip():
-                    bloques.append(_bloque(m.group(2).strip(), "ref"))
-            elif re.match(r"^(r\.\s*)?aleluya", respuesta):
-                # A veces la cabecera solo trae la cita («Jn 6, 39 / R. Aleluya…»).
-                seccion("Aleluya")
-                bloques.append(_bloque(cab, "ref"))
-            else:
-                seccion("Salmo responsorial")
-                bloques.append(_bloque(cab, "ref"))
-            if "Tit_Negro_Normal" in textos:
-                bloques.append(_bloque(textos["Tit_Negro_Normal"]))
-            continue
-
-        if clases == {"Tit_Negro_Normal"} and len(lineas) == 1:
-            if primera == "secuencia":
-                seccion("Secuencia")
-                continue
-            if primera.startswith("no se dice"):
-                bloques.append(_bloque(lineas[0][1], "nota"))
-                continue
-
-        if _SOBRANTE.match(primera):
-            continue  # «Forma larga y forma breve»
-        if re.match(r"^evangelio \(forma larga\)", primera):
-            continue
-        if re.match(r"^evangelio \(forma breve\)", primera) and ref_evangelio:
-            break  # la forma breve ya está dentro de la larga (Ramos)
-        if en_evangelio and ref_evangelio and normal(ref_evangelio) == primera:
-            continue  # referencia repetida tras «EVANGELIO (forma larga)»
-
-        nuevos = html_a_bloques(str(p))
-        bloques.extend(nuevos)
-        if en_evangelio and nuevos and _es_palabra_del_senor(nuevos[-1]):
+        # Final del Evangelio: «Palabra del Señor.» sola en su línea.
+        if actual == "evangelio" and re.match(r"^palabra del senor\.?$", n[-1]) and not falta_ref:
+            bloques.extend(html_a_bloques(str(p)))
             termina = True
             break
+
+        # Etiquetas y formas del Evangelio
+        if re.match(r"^evangelio\b", primera) and len(primera) < 40:
+            if "forma breve" in primera and ref_evangelio:
+                break  # la forma breve ya está dentro de la larga (Ramos)
+            if "forma larga" in primera and ref_evangelio:
+                continue
+            if actual != "evangelio" or not ref_evangelio:
+                seccion("Evangelio", "evangelio")
+            for linea in lineas[1:]:
+                if ref_evangelio and normal(linea) == normal(ref_evangelio):
+                    continue  # cita repetida tras «EVANGELIO (forma larga)»
+                cabecera_lectura(linea)
+            continue
+        if _SOBRANTE.match(primera):
+            continue  # «Forma larga y forma breve»
+        if primera in refs_vistas and len(lineas) == 1:
+            continue  # cita repetida en su propio párrafo
+
+        m_lect = _ETIQUETA_LECTURA.match(primera)
+        if m_lect:
+            seccion(_frase(lineas[0]), "lectura")
+            for linea in lineas[1:]:
+                cabecera_lectura(linea)
+            continue
+
+        if _ETIQUETA_SALMO.match(primera) and len(primera) < 70:
+            seccion(_frase(lineas[0]), "salmo")
+            for linea, t in zip(lineas[1:], n[1:]):
+                if _es_respuesta(t):
+                    bloques.append(_bloque(linea))
+                    falta_resp = False
+                else:
+                    bloques.append(_bloque(linea, "ref"))
+            continue
+
+        if primera == "secuencia":
+            seccion("Secuencia", "secuencia")
+            if len(lineas) > 1:
+                bloques.append(Bloque(lineas=[[Trozo(l)] for l in lineas[1:]]))
+            continue
+
+        # Cabecera del salmo o del aleluya sin etiqueta: una cita corta y, debajo,
+        # la respuesta «R. …» («Sal 117, 1 y 8-9…» / «R. Bendito el que viene…»).
+        if (len(lineas) <= 3 and len(lineas) >= 2 and not _es_respuesta(primera)
+                and len(lineas[0]) < 110 and any(_es_respuesta(t) for t in n[1:])
+                and (re.search(r"\d", primera) or _ETIQUETA_ACLAMACION.match(primera))):
+            respuesta = next(t for t in n[1:] if _es_respuesta(t))
+            m_acl = _ETIQUETA_ACLAMACION.match(primera)
+            if m_acl:
+                palabra = m_acl.group(1)
+                seccion("Aleluya" if palabra == "aleluya" else "Versículo antes del Evangelio", "aclamacion")
+                cita = lineas[0][len(lineas[0]) - len(m_acl.group(2)):].strip() if m_acl.group(2) else ""
+                if cita:
+                    bloques.append(_bloque(cita, "ref"))
+            elif re.match(r"^(r\.|℟)\s*aleluya", respuesta):
+                seccion("Aleluya", "aclamacion")
+                bloques.append(_bloque(lineas[0], "ref"))
+            else:
+                seccion("Salmo responsorial", "salmo")
+                bloques.append(_bloque(lineas[0], "ref"))
+            for linea, t in zip(lineas[1:], n[1:]):
+                bloques.append(_bloque(linea, "" if _es_respuesta(t) else "ref"))
+            falta_ref = falta_resp = False
+            continue
+
+        if len(lineas) == 1 and primera.startswith("no se dice"):
+            bloques.append(_bloque(lineas[0], "nota"))
+            continue
+
+        # Cabecera repartida en varios párrafos: título y cita antes del texto.
+        if actual in ("lectura", "evangelio") and falta_ref and len(lineas) <= 2 and len(lineas[0]) < 220:
+            for linea in lineas:
+                cabecera_lectura(linea)
+            continue
+        if actual in ("salmo", "aclamacion") and falta_resp and len(lineas) <= 2:
+            for linea, t in zip(lineas, n):
+                if _es_respuesta(t):
+                    bloques.append(_bloque(linea))
+                    falta_resp = False
+                else:
+                    bloques.append(_bloque(linea, "ref"))
+            falta_ref = False
+            continue
+
+        bloques.extend(html_a_bloques(str(p)))
 
     nombres = [normal(t) for _, t in apartados]
     if "evangelio" not in nombres or not termina:
         raise FuenteError("no encuentro el Evangelio completo entre las lecturas")
-    if not any("lectura" in n for n in nombres):
+    if not any("lectura" in x for x in nombres):
         raise FuenteError("no encuentro la primera lectura")
     if not ref_evangelio:
         raise FuenteError("falta la cita del Evangelio")

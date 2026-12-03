@@ -179,15 +179,55 @@ def test_lecturas_completas():
     assert 'buscan al Señor. <span class="r">R.</span>' in x  # «R.» final en rojo
 
 
-def test_lecturas_sin_formato_dan_el_evangelio():
-    # Si la web cambiara y no hubiera etiquetas, no se pierde el Evangelio.
+# Formato de la web de Madrid desde el 1-12-2026: <strong>/<em> en vez de clases.
+LECTURAS_NUEVO = """
+<p><strong>PRIMERA LECTURA</strong><br /> <em>Que entre un pueblo justo</em><br /> <strong>Lectura del libro de Isaías 26, 1-6</strong></p>
+<p>Aquel día, se cantará este canto en la tierra de Judá: «Tenemos una ciudad fuerte,
+ha puesto para salvarla murallas y baluartes. Abrid las puertas para que entre un pueblo justo,
+que observa la lealtad; su ánimo está firme y mantiene la paz, porque confía en ti».</p>
+<p>Palabra de Dios.</p>
+<p><strong>Sal 117, 1 y 8-9. 19-21</strong><br /> <strong>R. Bendito el que viene en nombre del Señor.</strong></p>
+<p>Dad gracias al Señor porque es bueno,<br /> porque es eterna su misericordia. R.</p>
+<p><strong>Aleluya Is 55, 6</strong><br /> <strong>R. Aleluya, aleluya, aleluya.</strong></p>
+<p>Buscad al Señor mientras se deja encontrar, invocadlo mientras está cerca. R.</p>
+<p><strong>EVANGELIO</strong><br /> <em>El que hace la voluntad del Padre entrará en el reino</em><br /> <strong>Lectura del santo Evangelio según san Mateo 7, 21. 24-27</strong></p>
+<p>En aquel tiempo, dijo Jesús a sus discípulos: «No todo el que me dice “Señor, Señor”
+entrará en el reino de los cielos, sino el que hace la voluntad de mi Padre que está en los cielos.
+El que escucha estas palabras mías y las pone en práctica se parece a aquel hombre prudente
+que edificó su casa sobre roca».</p>
+<p>Palabra del Señor.</p>
+"""
+
+
+def test_lecturas_formato_nuevo_de_madrid():
+    bloques, apartados = fuentes.procesar_lecturas(LECTURAS_NUEVO)
+    assert [t for _, t in apartados] == ["Primera lectura", "Salmo responsorial", "Aleluya", "Evangelio"]
+    x = bloques_a_xhtml(bloques)
+    assert '<p class="titulo">Que entre un pueblo justo</p>' in x
+    assert '<p class="ref">Lectura del libro de Isaías 26, 1-6</p>' in x
+    assert '<p class="ref">Sal 117, 1 y 8-9. 19-21</p>' in x
+    assert '<p class="ref">Is 55, 6</p>' in x
+    assert '<span class="r">R.</span> Bendito el que viene' in x
+    assert texto_plano(bloques).rstrip().endswith("Palabra del Señor.")
+
+
+def test_lecturas_con_negritas_simples():
+    # Otra forma posible: etiquetas en párrafos propios y sin clases.
+    _, apartados = fuentes.procesar_lecturas(EVANGELIO)
+    assert [t for _, t in apartados][0] == "Primera lectura"
+    assert [t for _, t in apartados][-1] == "Evangelio"
+
+
+def test_plan_b_solo_evangelio():
+    # Si no se pueden separar las lecturas (aquí falta la primera), queda el Evangelio.
+    solo = EVANGELIO[EVANGELIO.index("<p><strong>Evangelio"):]
     try:
-        fuentes.procesar_lecturas(EVANGELIO)
+        fuentes.procesar_lecturas(solo)
     except fuentes.FuenteError:
         pass
     else:
-        raise AssertionError("sin etiquetas debía fallar para usar el plan B")
-    bloques, refs = fuentes.procesar_evangelio(EVANGELIO)
+        raise AssertionError("sin primera lectura debía fallar para usar el plan B")
+    bloques, refs = fuentes.procesar_evangelio(solo)
     assert refs and "Palabra del Señor" in texto_plano(bloques)
 
 
@@ -209,18 +249,26 @@ def test_decisiones_de_envio():
     import generar
 
     enviados = []
+    historial = {"texto": ""}
     seccion = fuentes.Seccion("sexta", "Sexta", fuentes.procesar_hora(PAGINA_HORA, "sexta", D), "x")
 
     def probar(hora, completo, estado_previo, evento="schedule"):
         with tempfile.TemporaryDirectory() as tmp:
             generar.ESTADO = Path(tmp) / "estado" / "ultimo_envio.txt"
+            generar.HISTORIAL = Path(tmp) / "estado" / "historial.txt"
+            os.environ["REINTENTOS_ESPERA"] = "0,0"
             if estado_previo:
                 generar.ESTADO.parent.mkdir()
                 generar.ESTADO.write_text(estado_previo + "\n")
             generar.ahora_en_espana = lambda: dt.datetime(2026, 11, 4, *hora)
             generar.hoy_en_espana = lambda: D
 
+            fallos = {"n": 0}
+
             def hora_falsa(clave, d):
+                if completo == "pasajero" and fallos["n"] < 1:
+                    fallos["n"] += 1
+                    raise fuentes.FuenteError("la web tardó demasiado")
                 if not completo:
                     raise fuentes.FuenteError("web caída")
                 return seccion
@@ -232,6 +280,7 @@ def test_decisiones_de_envio():
             sys.argv = ["generar.py", "--salida", tmp]
             codigo = generar.main()
             estado = generar.ESTADO.read_text().strip() if generar.ESTADO.exists() else ""
+            historial["texto"] = generar.HISTORIAL.read_text() if generar.HISTORIAL.exists() else ""
             return len(enviados) - antes, codigo, estado
 
     hoy = D.isoformat()
@@ -249,6 +298,12 @@ def test_decisiones_de_envio():
     for hora, completo, previo, envios_esperados, estado_esperado in casos:
         envios, _, estado = probar(hora, completo, previo)
         assert (envios, estado) == (envios_esperados, estado_esperado), (hora, completo, previo, envios, estado)
+    # Fallo pasajero a las 2:35: al reintentar se recupera y sale COMPLETO.
+    assert probar((2, 35), "pasajero", "")[::2] == (1, hoy)
+    assert "completo" in historial["texto"]
+    # El diario recoge por qué un libro salió incompleto.
+    probar((2, 35), False, "")
+    assert "incompleto" in historial["texto"] and "web caída" in historial["texto"]
     # A mano siempre se envía, aunque ya se hubiera enviado.
     assert probar((10, 0), True, hoy, evento="workflow_dispatch")[0] == 1
 
