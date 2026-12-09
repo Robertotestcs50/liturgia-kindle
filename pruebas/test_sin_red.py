@@ -130,7 +130,9 @@ def test_hora_rechaza_texto_incompleto():
 def test_evangelio():
     bloques, refs = fuentes.procesar_evangelio(EVANGELIO)
     texto = texto_plano(bloques)
-    assert texto.startswith("Todo aquel que no renuncia")
+    # Sin la frase-resumen: empieza directamente por la cita.
+    assert texto.startswith("Lectura del santo evangelio según san Lucas 14, 25-33")
+    assert "Todo aquel que no renuncia" not in texto
     assert texto.rstrip().endswith("Palabra del Señor.")
     assert "Filipenses" not in texto and "Aleluya" not in texto
     assert refs == ["Lectura del santo evangelio según san Lucas 14, 25-33"]
@@ -203,7 +205,9 @@ def test_lecturas_formato_nuevo_de_madrid():
     bloques, apartados = fuentes.procesar_lecturas(LECTURAS_NUEVO)
     assert [t for _, t in apartados] == ["Primera lectura", "Salmo responsorial", "Aleluya", "Evangelio"]
     x = bloques_a_xhtml(bloques)
-    assert '<p class="titulo">Que entre un pueblo justo</p>' in x
+    # La frase-resumen en negrita no sale: de la cita se pasa a la Palabra.
+    assert "Que entre un pueblo justo" not in x and 'class="titulo"' not in x
+    assert "El que hace la voluntad del Padre entrará en el reino" not in x
     assert '<p class="ref">Lectura del libro de Isaías 26, 1-6</p>' in x
     assert '<p class="ref">Sal 117, 1 y 8-9. 19-21</p>' in x
     assert '<p class="ref">Is 55, 6</p>' in x
@@ -280,6 +284,12 @@ def test_tres_planes_para_las_lecturas():
         assert not aviso and "Salmodiando" in sec.nota
         assert [t for _, t in sec.apartados] == ["Primera lectura", "Salmo responsorial", "Evangelio"]
         assert "vienen de Salmodiando" in texto_plano(sec.bloques)
+        x = bloques_a_xhtml(sec.bloques)
+        # En Salmodiando la frase va tras los dos puntos de la cita: se quita…
+        assert '<p class="ref">Flp 2, 12-18</p>' in x and "Seguid actuando vuestra salvación</em>" not in x
+        assert '<p class="ref">Lc 14, 25-33</p>' in x
+        # …salvo en el salmo, donde lo que sigue es la respuesta y se conserva.
+        assert "El Señor es mi luz" in x
         # B también si Madrid responde pero no se entiende (solo hay Evangelio)
         solo = EVANGELIO[EVANGELIO.index("<p><strong>Evangelio"):]
         fuentes._post_del_dia = madrid(solo)

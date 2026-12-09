@@ -379,6 +379,7 @@ def procesar_lecturas_salmodiando(html: str, d: dt.date) -> tuple[list[Bloque], 
         raise FuenteError("Salmodiando: no encuentro las lecturas en la página")
     bloques: list[Bloque] = []
     apartados: list[tuple[str, str]] = []
+    seccion_actual = ""
     for b in html_a_bloques(cont):
         t = normal(b.texto())
         if len(b.lineas) == 1 and re.match(
@@ -388,8 +389,14 @@ def procesar_lecturas_salmodiando(html: str, d: dt.date) -> tuple[list[Bloque], 
             b.ancla = f"l{len(apartados) + 1}"
             apartados.append((b.ancla, _frase(b.texto())))
             b.lineas = [[Trozo(_frase(b.texto()))]]
+            seccion_actual = t
         elif b.clase == "salmo":
             b.clase = "ref"  # la cita de cada lectura
+            # «1 Co 9, 16-19: ¡Ay de mí si no anuncio…!»: tras los dos puntos va la
+            # frase-resumen; en el salmo, en cambio, es la respuesta y se conserva.
+            cita, _, frase = b.texto().partition(":")
+            if frase and not MOSTRAR_FRASE_RESUMEN and not seccion_actual.startswith("salmo"):
+                b.lineas = [[Trozo(cita.strip())]]
         bloques.append(b)
     nombres = [normal(x) for _, x in apartados]
     if "evangelio" not in nombres or not any("lectura" in x for x in nombres):
@@ -468,6 +475,12 @@ _REF_LECTURA = re.compile(
 )
 
 
+# La frase-resumen en negrita que el Leccionario pone antes de cada lectura
+# («Que entre un pueblo justo, que observa la lealtad»). Se omite para pasar
+# directamente a la Palabra; pon True para volver a mostrarla.
+MOSTRAR_FRASE_RESUMEN = False
+
+
 def _es_respuesta(t: str) -> bool:
     return bool(re.match(r"^(r\.|℟)", t))
 
@@ -520,7 +533,7 @@ def procesar_lecturas(html: str) -> tuple[list[Bloque], list[tuple[str, str]]]:
             falta_ref = False
             if actual == "evangelio" and not ref_evangelio:
                 ref_evangelio = linea
-        else:
+        elif MOSTRAR_FRASE_RESUMEN:
             bloques.append(_bloque(linea, "titulo"))
 
     for p in soup.find_all("p"):
@@ -702,8 +715,9 @@ def procesar_evangelio(html: str) -> tuple[list[Bloque], list[str]]:
                     referencia = referencia or texto_linea(linea)
                     todos.append(Bloque(lineas=[linea], clase="ref"))
                 elif not referencia:
-                    soltar()  # lo que va antes de la referencia es el título
-                    todos.append(Bloque(lineas=[linea], clase="titulo"))
+                    soltar()  # lo que va antes de la referencia es la frase-resumen
+                    if MOSTRAR_FRASE_RESUMEN:
+                        todos.append(Bloque(lineas=[linea], clase="titulo"))
                 else:
                     cuerpo.append(linea)
             soltar()
