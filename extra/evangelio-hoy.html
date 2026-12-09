@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es-ES" translate="no">
+<head>
+<meta charset="UTF-8">
+<!-- Sin la ventana de traducir de Google: la app ya va en cada lengua (Ramón, 23-oct-2026). -->
+<meta name="google" content="notranslate">
+<!-- Direcciones sin almohadilla (10-oct-2026): la app se abre también en salmodiando.es/hora/laudes; sus archivos se
+     buscan siempre desde la raíz, no desde /hora/. -->
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Reza hoy la Liturgia de las Horas católica · Salmodiando</title>
+<meta name="description" content="Reza hoy la Liturgia de las Horas y el Rosario, solo o con otros, también en valenciano, catalán, gallego y euskera. Biblia en varias lenguas, lectio divina y los salmos de la liturgia ortodoxa.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://salmodiando.es/"><!--hreflang--><link rel="alternate" hreflang="es-ES" href="https://salmodiando.es/"><link rel="alternate" hreflang="es-419" href="https://salmodiando.org/"><link rel="alternate" hreflang="x-default" href="https://salmodiando.es/">
+<meta name="theme-color" id="meta-theme" content="#1a1a2e">
+<meta name="application-name" content="Salmodiando">
+<meta name="apple-mobile-web-app-title" content="Salmodiando">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Salmodiando">
+<meta property="og:title" content="Reza hoy la Liturgia de las Horas católica · Salmodiando">
+<meta property="og:description" content="Reza hoy la Liturgia de las Horas y el Rosario, solo o con otros, también en valenciano, catalán, gallego y euskera. Biblia en varias lenguas, lectio divina y los salmos de la liturgia ortodoxa.">
+<meta property="og:url" content="https://salmodiando.es/">
+<meta property="og:image" content="https://salmodiando.es/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Reza hoy la Liturgia de las Horas católica · Salmodiando">
+<meta name="twitter:description" content="Reza hoy la Liturgia de las Horas y el Rosario, solo o con otros, también en valenciano, catalán, gallego y euskera. Biblia en varias lenguas, lectio divina y los salmos de la liturgia ortodoxa.">
+<meta name="twitter:image" content="https://salmodiando.es/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://salmodiando.es/#website",
+      "url": "https://salmodiando.es/",
+      "name": "Salmodiando",
+      "alternateName": "Liturgia de las Horas",
+      "description": "Gratuita. Las siete horas de cada día, sin conexión y sin registrarte. Graba tu voz en cada salmo, añade vuestros cantos en mp3 o YouTube y construye vuestra propia liturgia.",
+      "inLanguage": "es-ES",
+      "publisher": {
+        "@id": "https://salmodiando.es/#org"
+      },
+      "audience": {
+        "@type": "Audience",
+        "geographicArea": {
+          "@type": "Country",
+          "name": "España"
+        }
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://salmodiando.es/#app",
+      "url": "https://salmodiando.es/",
+      "name": "Salmodiando",
+      "description": "Aplicación gratuita para rezar la Liturgia de las Horas en español: Oficio de lectura, Laudes, Tercia, Sexta, Nona, Vísperas y Completas, con salterio y santoral. Las horas se pueden rezar sin conexión.",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "es-ES",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "author": {
+        "@id": "https://salmodiando.es/#org"
+      },
+      "publisher": {
+        "@id": "https://salmodiando.es/#org"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://salmodiando.es/#org",
+      "name": "Ramón Fandos",
+      "url": "https://salmodiando.es/sobre-el-autor/",
+      "sameAs": [
+        "https://www.religiondigital.org/blogs/matrimonios-monasticos-el-blog-de-ramon-fandos/",
+        "https://www.instagram.com/englishclasses.es",
+        "https://www.tiktok.com/@englishclasses.es"
+      ]
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://liturgiahoras.goatcounter.com">
+<link rel="stylesheet" href="styles.css">
+<!-- Los datos de la portada de hoy y el motor del rezo (16 MB, que se baja comprimido y se descomprime en el navegador)
+     se piden aquí, cuanto antes: ver lib/arranque.js. Va sin defer porque app.js espera a window.__motorListo. -->
+<!-- Direcciones sin almohadilla (10-oct-2026): antes que nada, para que su escucha de hashchange sea la primera. -->
+<!-- La lengua de la dirección (/va/, /ca/, /gl/, /eu/; 23-oct-2026): antes que ruta.js, que la usa. -->
+<script src="lib/lengua.js?v=0547dfe06eda"></script>
+<script src="lib/ruta.js?v=9b74f2f43cb8"></script>
+<script src="lib/arranque.js?v=cd0c856cf771"></script>
+<!-- Suelto y con «async», fuera de nucleo.js: siempre llega nuevo, también con un service worker viejo (lib/puesta-al-dia.js). -->
+<script async src="lib/puesta-al-dia.js?v=9f2b94a3491f"></script>
+</head>
+<body>
+<a class="skip-link" href="#app">Saltar al contenido</a>
+
+<header class="topbar">
+  <button class="icon-btn" id="btn-menu" aria-label="Abrir menú" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M3 6h18v2H3zM3 11h18v2H3zM3 16h18v2H3z"/></svg>
+  </button>
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"><img src="icons/logo-68.webp" srcset="icons/logo-68.webp 2x, icons/logo-102.webp 3x" width="34" height="34" alt=""></span>
+    <span class="brand-name">Salmodiando</span>
+    <span class="brand-sub" id="brand-sub">Reza solo o en comunidad</span>
+  </div>
+  <button class="icon-btn btn-lengua" id="btn-lengua" aria-label="Idioma" aria-haspopup="true" aria-expanded="false">ES</button>
+  <button class="icon-btn" id="btn-search" aria-label="Buscar">
+    <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 5L20.49 19zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9"/></svg>
+  </button>
+  <a class="icon-btn" id="btn-musica" href="/musica" aria-label="Rezar con música de fondo" title="Rezar con música de fondo">
+    <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3z"/></svg>
+  </a>
+  <button class="icon-btn btn-letra" id="btn-letra" aria-label="Tamaño de la letra">Aa</button>
+  <button type="button" class="icon-btn btn-lector" id="btn-lector" data-lector-menu aria-pressed="false" aria-label="Modo lector para tinta electrónica" title="Modo lector">Lector</button>
+  <button class="icon-btn btn-instalar-cab" id="btn-instalar-cab" aria-label="Instalar la app" title="Instalar la app" hidden>
+    <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M17 1H7a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2zm0 18H7V5h10v14zm-5-3 4-4h-3V8h-2v4H8l4 4z"/></svg>
+  </button>
+  <button class="icon-btn" id="btn-settings" aria-label="Ajustes">
+    <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg>
+  </button>
+</header>
+
+<nav class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-backdrop"></div>
+  <div class="drawer-panel">
+    <div class="drawer-head">
+      <span class="brand-name">Salmodiando</span>
+      <button class="icon-btn" id="btn-close-menu" aria-label="Cerrar menú">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12 5 6.4z"/></svg>
+      </button>
+    </div>
+    <!-- Menú por grupos (maqueta aprobada por Ramón el 25-sep-2026): las horas en una cuadrícula, y el resto en cuatro
+         grupos con su título. La Biblia, con su propia entrada en el menú (Ramón, 5-oct-2026). -->
+    <ul class="drawer-nav">
+      <li><a href="/tutorial"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 16l2-6l6-2l-2 6z"/></svg>Tutorial</a></li>
+      <!-- Blog debajo de Tutorial (Ramón, 3-dic-2026, con captura: «pon el blog aquí»). -->
+      <li data-solo-autor id="dn-blog"><a href="https://salmodiando.es/blog/"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1-2-2v-14a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M9 9h1"/><path d="M9 13h6"/><path d="M9 17h6"/></svg>Blog</a></li>
+      <li class="dn-grupo">Rezar hoy</li>
+      <li><a href="/hoy" data-reset-today><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M3 12h1m8-9v1m8 8h1m-9 8v1M5.6 5.6l.7.7m12.1-.7l-.7.7m0 11.4l.7.7m-12.1-.7l-.7.7"/></svg>Hoy</a></li>
+      <li class="dn-horas"><a href="/vigilias" data-solo-vigilias>Vigilias</a><a href="/hora/oficio">Oficio</a><a href="/hora/laudes">Laudes</a><a href="/hora/tercia">Tercia</a><a href="/hora/sexta">Sexta</a><a href="/hora/nona">Nona</a><a href="/hora/visperas">Vísperas</a><a href="/hora/completas">Completas</a></li>
+      <li><a href="/misal"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6v13"/><path d="M12 6v13"/><path d="M21 6v13"/></svg>Lecturas de la Misa</a></li>
+      <li><a href="/leccionarios"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6"/></svg>Leccionarios</a></li>
+      <li><a href="/app/oraciones"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.5"/></svg><span class="dn-tx">Rosario y oraciones</span></a></li>
+      <li><a href="/app/novenas"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M4 11h16"/><path d="M8 15h.01"/><path d="M12 15h.01"/><path d="M16 15h.01"/></svg>Novenas</a></li>
+      <li><a href="/app/angelus"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/><path d="M12 3v2"/></svg>Ángelus</a></li>
+      <li><a href="/viacrucis"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><path d="M7 7h10"/><path d="M4 21c2-3.5 5-5 8-5s6 1.5 8 5"/></svg>Vía Crucis</a></li>
+      <li><a href="/oracionjesus"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="1.8"/><circle cx="18" cy="8" r="1.8"/><circle cx="18" cy="15" r="1.8"/><circle cx="12" cy="19" r="1.8"/><circle cx="6" cy="15" r="1.8"/><circle cx="6" cy="8" r="1.8"/></svg>Oración de Jesús</a></li>
+      <li><a href="/salmos-animo"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01"/><path d="M15 10h.01"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/></svg>Un salmo para cómo estás</a></li>
+      <!-- Liturgia ortodoxa en el menú, tras la Lectio divina (Ramón, 19-oct-2026: «empieza con la A»; más adelante, también en «Más para rezar hoy»). -->
+      <li><a href="/ortodoxa"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M9 6.5h6"/><path d="M6 11h12"/><path d="M9.5 17l5-2"/></svg>Liturgia ortodoxa</a></li>
+      <li><a href="/salterio"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Salterio</a></li>
+      <li><a href="/breviario"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6z"/><path d="M12 7v8"/><path d="M9 10h6"/></svg>Breviario en latín</a></li>
+      <!-- Los Comunes de la Liturgia de las Horas (Ramón, 12-nov-2026). -->
+      <li><a href="/comunes"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6"/><path d="M8 11h6"/><path d="M8 15h4"/></svg><span class="dn-tx">Comunes<small>Virgen, santos y difuntos</small></span></a></li>
+      <li><a href="/lectura-en-la-mesa"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v18"/><path d="M4 3v5a3 3 0 0 0 6 0V3"/><path d="M18 21V3c-2.5 1.5-4 4-4 8h4"/></svg>Lectura de refectorio</a></li>
+      <li class="dn-grupo">La Biblia</li>
+      <li><a href="/biblia"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2.5z"/><path d="M6 21h13"/><path d="M12 7v6"/><path d="M9.5 9.5h5"/></svg>Biblia</a></li>
+      <!-- Lectio divina solo en el menú, para que Ramón la pruebe (6-oct-2026: «de momento solo en menú, no en portada»). -->
+      <li><a href="/lectio"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c3-1.5 7-1.5 10 1c3-2.5 7-2.5 10-1v13c-3-1.5-7-1.5-10 1c-3-2.5-7-2.5-10-1z"/><path d="M12 7v13"/></svg>Lectio divina</a></li>
+      <li data-solo-autor><a href="/versiculos/" data-dn="versiculos"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h13"/></svg>Versículos por temas</a></li>
+      <li data-solo-autor><a href="/glosario-de-la-biblia/" data-dn="glosario"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19l5-14l5 14"/><path d="M6 14h6"/><path d="M16 12h5l-5 7h5"/></svg>Glosario de la Biblia</a></li>
+      <!-- «Aprender jugando» (Ramón, 10-oct-2026): grupo propio, visible para todos; #aprender-off lo quita en un dispositivo (app.js, aprenderOk). -->
+      <li class="dn-grupo" data-solo-aprender>Aprender jugando</li>
+      <li data-solo-aprender><a href="/aprender"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><path d="M12 17h.01"/></svg><span class="dn-tx">¿Cuánto sabes?<small>preguntas sobre la fe</small></span></a></li>
+      <li class="dn-grupo">Con otros</li>
+      <li><a href="/comunidad"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0-3-3.85"/></svg><span class="dn-tx">Rezar con otros<small>salas y grupos</small></span></a></li>
+      <li data-solo-autor><a href="/grupos-de-oracion/"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M10 8.5l-3 6"/><path d="M14 8.5l3 6"/><path d="M8.5 17h7"/></svg>Grupos de oración</a></li>
+      <li data-solo-presencia><a href="/velas"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21h6v-9a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1z"/><path d="M12 2l1.465 1.638a2 2 0 1 1-3.015.099z"/></svg><span class="dn-tx">Velas<small>enciende una o reza por otras</small></span></a></li>
+      <li data-solo-presencia><a href="/cadena"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12c2-2.96 0-7-1-8 0 3.038-1.773 4.741-3 6-1.226 1.26-2 3.24-2 5a6 6 0 1 0 12 0c0-1.532-1.056-3.94-2-5-1.786 3-2.791 3-4 2z"/></svg><span class="dn-tx">La lámpara<small>rezo continuado</small></span></a></li>
+      <li data-solo-presencia><a href="/lo-que-nos-ha-dicho"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8"/><path d="M8 12h5"/></svg>Lo que te dice la oración</a></li>
+      <li class="dn-grupo" data-solo-autor>Iglesias y comunidades</li>
+      <li data-solo-autor><a href="/mapa-de-iglesias/" data-dn="mapa"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Mapa de iglesias</a></li>
+      <li data-solo-autor><a href="/agenda/"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M4 11h16"/><path d="M12 13.5l.9 1.9l2.1.3l-1.5 1.5l.4 2.1l-1.9-1l-1.9 1l.4-2.1l-1.5-1.5l2.1-.3z"/></svg>Eventos religiosos</a></li>
+      <li data-solo-autor><a href="/monasterios-y-comunidades/"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V11l7-5l7 5v10"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/><path d="M12 2v4"/><path d="M10.5 3.5h3"/></svg>Monasterios y comunidades</a></li>
+      <li data-solo-autor data-solo-es><a href="/monasterios-contemplativos/"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9a8 8 0 0 1 16 0v12"/><path d="M3 21h18"/><path d="M9 21v-7a3 3 0 0 1 6 0v7"/></svg>Monasterios contemplativos</a></li>
+      <li class="dn-grupo">Lo mío</li>
+      <li data-solo-zona><a href="/aprender/ficha"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg>Mi zona privada</a></li>
+      <li><a href="/personal"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.572l-7.5 7.428l-7.5-7.428a5 5 0 1 1 7.5-6.566a5 5 0 1 1 7.5 6.572"/></svg>Mis salmos y rezos</a></li>
+      <li><a href="/rutina"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11"/><path d="M9 12h11"/><path d="M9 18h11"/><path d="M3.5 6l1 1l2-2"/><path d="M3.5 12l1 1l2-2"/><path d="M3.5 18l1 1l2-2"/></svg>Mi rutina</a></li>
+      <li><a href="/diario"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>Mi diario</a></li>
+      <li><a href="/liturgias-propias"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/><path d="M10 5h4"/><path d="M12 3v5"/><path d="M6 21v-7m-2 2l8-8l8 8m-2-2v7"/></svg>Liturgias propias</a></li>
+      <li data-solo-spaces></li>
+      <li><a href="/musica"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14h3v6H5a1 1 0 0 1-1-1z"/><path d="M20 14h-3v6h2a1 1 0 0 0 1-1z"/></svg>Rezar con música de fondo</a></li>
+      <li><a href="/ajustes"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9"/><path d="M17 7h3"/><circle cx="15" cy="7" r="2"/><path d="M4 17h3"/><path d="M11 17h9"/><circle cx="9" cy="17" r="2"/></svg>Ajustes</a></li>
+      <li class="dn-grupo dn-grupo-lector">Pantalla</li>
+      <li><button type="button" class="dn-boton" data-lector-menu aria-pressed="false"><span class="dn-tx" id="lector-menu-txt">Modo lector (tinta electrónica)</span></button></li>
+      <li class="dn-grupo">Ayuda</li>
+      <li><a href="/primeros-pasos"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h12l-2 4l2 4H5"/></svg>Nueve días para empezar</a></li>
+      <li data-solo-autor><a href="/el-ano-liturgico-de-un-vistazo/"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.5 6"/></svg>Calendario litúrgico</a></li>
+      <li data-solo-autor><a href="/ninos/"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="10" r="2.2"/><path d="M3 21v-3a5 5 0 0 1 10 0v3"/><path d="M14 21v-2a3.5 3.5 0 0 1 7 0v2"/></svg>Rezar con los niños</a></li>
+      <li><a href="#" data-compartir-app=""><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.7 10.7l6.6-3.4"/><path d="M8.7 13.3l6.6 3.4"/></svg><span class="dn-tx">Compartir Salmodiando<small>la app, las velas, el Rosario…</small></span></a></li>
+      <li data-solo-autor><a href="https://salmodiando.es/preguntas-frecuentes/"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 17v.01"/><path d="M12 13.5a1.5 1.5 0 0 1 1-1.5a2.6 2.6 0 1 0-3-4"/></svg>Preguntas frecuentes</a></li>
+      <li data-solo-autor><a href="https://chat.whatsapp.com/CzmPFGxNW16KRxrZ3OojHC" target="_blank" rel="noopener"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l1.3-3.9c-2.324-3.437-1.426-7.872 2.1-10.374c3.526-2.501 8.59-2.296 11.845.48c3.255 2.777 3.695 7.266 1.029 10.501c-2.666 3.235-7.615 4.215-11.574 2.293l-4.7 1"/></svg><span class="dn-tx">Sugerencias<small>WhatsApp</small></span></a></li>
+      <li data-solo-autor><a href="/app/sobre-el-autor"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 21v-1a6 6 0 0 1 12 0v1"/><path d="M16 5a3.5 3.5 0 0 1 0 6.5"/><path d="M18 15a5 5 0 0 1 3 5v1"/></svg>Quiénes somos</a></li>
+      <li><a href="/acerca"><svg class="dn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01"/><path d="M11 12h1v4h1"/></svg>Acerca de y avisos</a></li>
+    </ul>
+  </div>
+</nav>
+
+<audio id="app-bg-music-audio" loop hidden></audio>
+<div id="app-bg-music-yt-bar" class="bg-music-yt-bar" hidden>
+  <div id="app-bg-music-yt"></div>
+  <button type="button" class="icon-btn" id="btn-bg-music-yt-hide" aria-label="Ocultar">
+    <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12 5 6.4z"/></svg>
+  </button>
+</div>
+
+<main id="app" class="app">
+  <div id="sr-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="view" class="view"><h1 class="seo-h1" style="font-size:1.1em;margin:18px 0 0">Liturgia de las Horas de hoy</h1>
+<details class="seo-portada">
+  <summary>Qué es Salmodiando</summary>
+  <p>Salmodiando es la Liturgia de las Horas completa de cada día, con el calendario litúrgico al día: el Oficio de lectura, Laudes, la Hora intermedia, Vísperas y Completas. También las Vigilias monásticas a las 5 de la mañana, con los salmos que rezan los monjes. Gratis y sin registro. Lo tuyo se guarda en tu dispositivo o en tu propio Google Drive, nunca en el nuestro.</p>
+  <p><b>Rezar hoy:</b> <a href="/oficio-de-lectura-hoy/">Oficio de lectura</a> · <a href="/laudes-hoy/">Laudes de hoy</a> · Hora intermedia (<a href="/tercia-hoy/">Tercia</a>, <a href="/sexta-hoy/">Sexta</a>, <a href="/nona-hoy/">Nona</a>) · <a href="/visperas-hoy/">Vísperas de hoy</a> · <a href="/completas-hoy/">Completas de hoy</a> · <a href="/vigilias">Vigilias</a> · <a href="/lecturas-hoy/">Lecturas y Evangelio de hoy</a> · <a href="/santo-de-hoy/">Santo de hoy</a></p>
+  <p><b>En tu lengua:</b> la Liturgia de las Horas también en valenciano, catalán, gallego y euskera (salmos, cánticos, lecturas e himnos), y la Biblia en esas lenguas y en castellano, que eliges dentro de cada hora. Las oraciones de la Misa, las velas y las oraciones del ánimo se rezan también en las cuatro lenguas.</p>
+  <p><b>Salmos en valenciano, catalán, gallego y euskera:</b> los salmos y los cánticos del Antiguo y del Nuevo Testamento que se rezan cada día, en <i>valencià</i>, <i>català</i>, <i>galego</i> y <i>euskara</i>, con la Biblia de Salmodiando. Cada hora lleva sus salmos, cánticos y lecturas en la lengua que elijas. Con la misma elección se rezan los salmos y las lecturas de los oficios ortodoxos.</p>
+  <p><b>Liturgia ortodoxa:</b> los oficios de la tradición bizantina de cada día (Completas, Medianoche y Maitines, con la Gran Doxología según el rango de la fiesta) y los salmos tal como los reza la Iglesia ortodoxa.</p>
+  <p><b>El Rosario y otras oraciones:</b> <a href="/rosario/">el Santo Rosario</a> con los misterios del día, cuenta a cuenta · <a href="/angelus/">el Ángelus</a> · <a href="/coronilla-divina-misericordia/">la Coronilla de la Divina Misericordia</a> · <a href="/oraciondejesus/">la Oración de Jesús</a> · <a href="/via-crucis/">el Vía Crucis</a> · <a href="/lectio-divina/">la Lectio divina</a> · <a href="/misteriosdejesus/">los Misterios de Jesús</a> · salmos para rezar: <a href="/salmo-23/">23</a>, <a href="/salmo-91/">91</a>, <a href="/salmo-121/">121</a>, <a href="/salmo-131/">131</a>, <a href="/salmo-139/">139</a> · <a href="/oraciones/">todas las oraciones</a></p>
+  <p><b>Todos los salmos para rezar:</b> uno a uno, con una explicación sencilla: <a href="/salmo-1/">1</a>, <a href="/salmo-2/">2</a>, <a href="/salmo-3/">3</a>, <a href="/salmo-4/">4</a>, <a href="/salmo-5/">5</a>, <a href="/salmo-6/">6</a>, <a href="/salmo-7/">7</a>, <a href="/salmo-8/">8</a>, <a href="/salmo-9/">9</a>, <a href="/salmo-10/">10</a>, <a href="/salmo-11/">11</a>, <a href="/salmo-12/">12</a>, <a href="/salmo-13/">13</a>, <a href="/salmo-14/">14</a>, <a href="/salmo-15/">15</a>, <a href="/salmo-17/">17</a>, <a href="/salmo-18/">18</a>, <a href="/salmo-19/">19</a>, <a href="/salmo-21/">21</a>, <a href="/salmo-22/">22</a>, <a href="/salmo-23/">23</a>, <a href="/salmo-24/">24</a>, <a href="/salmo-25/">25</a>, <a href="/salmo-26/">26</a>, <a href="/salmo-27/">27</a>, <a href="/salmo-28/">28</a>, <a href="/salmo-29/">29</a>, <a href="/salmo-31/">31</a>, <a href="/salmo-33/">33</a>, <a href="/salmo-34/">34</a>, <a href="/salmo-35/">35</a>, <a href="/salmo-36/">36</a>, <a href="/salmo-37/">37</a>, <a href="/salmo-38/">38</a>, <a href="/salmo-39/">39</a>, <a href="/salmo-41/">41</a>, <a href="/salmo-43/">43</a>, <a href="/salmo-44/">44</a>, <a href="/salmo-45/">45</a>, <a href="/salmo-46/">46</a>, <a href="/salmo-51/">51</a>, <a href="/salmo-91/">91</a>, <a href="/salmo-103/">103</a>, <a href="/salmo-121/">121</a>, <a href="/salmo-131/">131</a>, <a href="/salmo-139/">139</a>. Los salmos de cada hora se rezan también en valenciano, catalán, gallego y euskera.</p>
+  <p><b>Novenas:</b> <a href="/novenas/">todas las novenas</a>, día a día, a la Virgen, a san José, al Espíritu Santo, al Sagrado Corazón, a santos como san Judas Tadeo, santa Rita o san Antonio, de Navidad y por los fieles difuntos · <a href="/que-es-una-novena/">qué es una novena</a>.</p>
+  <p><b>Santos y calendario:</b> <a href="/santo-de-hoy/">el santo de hoy</a> · <a href="/leccionarios/calendario/">calendario litúrgico</a> · <a href="/colores-liturgicos/">los colores litúrgicos</a> · <a href="/el-ano-liturgico-de-un-vistazo/">el año litúrgico de un vistazo</a> · <a href="/de-donde-sale-cada-texto/">de dónde sale cada texto</a>.</p>
+  <p><b>La Misa:</b> <a href="/partes-de-la-misa/">las partes de la Misa</a> · <a href="/gestos-y-posturas-en-la-misa/">gestos y posturas</a> · <a href="/por-que-cambian-las-lecturas-de-la-misa/">por qué cambian las lecturas</a> · <a href="/lecturas-hoy/">lecturas y Evangelio de hoy</a> · <a href="/que-es-la-adoracion-eucaristica/">la adoración eucarística</a> · <a href="/que-es-una-vigilia/">la vigilia</a> · <a href="/exequias/">las exequias</a>.</p>
+  <p><b>Cómo rezan otros:</b> <a href="/como-rezan-los-benedictinos/">los benedictinos</a>, <a href="/como-rezan-los-carmelitas/">los carmelitas</a>, <a href="/como-rezan-los-cartujos/">los cartujos</a>, <a href="/como-rezan-los-cistercienses-y-trapenses/">los cistercienses y trapenses</a> y <a href="/como-rezan-los-dominicos/">los dominicos</a> · <a href="/ritos-de-oriente-y-occidente/">los ritos de Oriente y de Occidente</a>, con la liturgia ortodoxa.</p>
+  <p><b>La Biblia:</b> <a href="/biblia-de-salmodiando/">la Biblia de Salmodiando</a>, en castellano, valenciano, catalán, gallego, euskera e inglés, para leer capítulo a capítulo y en paralelo · <a href="/glosario-de-la-biblia/">glosario de la Biblia</a> · <a href="/lectio-divina/">lectio divina</a>.</p>
+  <p><b>Para niños y familias:</b> <a href="/horas-ninos/">las horas para niños</a> · <a href="/ninos/">historias de la Biblia para niños</a>.</p>
+  <p><b>Guías y dudas:</b> <a href="/articulos/">artículos</a> · <a href="/preguntas-frecuentes/">preguntas frecuentes</a>.</p>
+  <p><b>Rezar con otros:</b> entra en una <a href="/rezar-juntos-online/">sala abierta</a> y reza a la vez con quien esté, a dos coros y sin nombres, a horas fijas o en cualquier momento del día. <a href="/encender-una-vela/">Enciende una vela</a> por tu intención para que otros puedan rezar por ella. <a href="/rezar-el-rosario-online/">Reza el Rosario online</a> con otros. Únete a <a href="/lampara/">la cadena de oración que nunca se apaga</a>.</p>
+  <p><b>Devociones de España:</b> <a href="/beato-marcelo-spinola/">Beato Marcelo Spínola</a> · <a href="/belenes-en-espana/">el belén en España</a> · <a href="/cristo-de-la-laguna/">el Santísimo Cristo de La Laguna</a> · <a href="/cristo-de-medinaceli/">Jesús de Medinaceli</a> · <a href="/esperanza-de-triana/">la Esperanza de Triana</a> · <a href="/esperanza-macarena/">la Esperanza Macarena</a> · <a href="/inmaculada-concepcion/">la Inmaculada Concepción, patrona de España</a> · <a href="/martires-del-siglo-xx-en-espana/">Santos Pedro Poveda, Inocencio de la Inmaculada y compañeros</a> · <a href="/monasterios-con-hospederia-en-espana/">Monasterios de España con hospedería</a> · <a href="/reyes-magos-en-espana/">Los Reyes Magos en España</a> · <a href="/san-anton/">San Antón, el padre de los monjes</a> · <a href="/san-beato-de-liebana/">San Beato de Liébana</a> · <a href="/san-braulio/">San Braulio</a> · <a href="/san-cucufate/">San Cucufate</a> · <a href="/san-eladio-de-toledo/">San Eladio de Toledo</a> · <a href="/san-eulogio-de-cordoba/">San Eulogio de Córdoba</a> · <a href="/san-fermin/">San Fermín, el santo de Pamplona</a> · <a href="/san-fernando-iii/">San Fernando III</a> · <a href="/san-francisco-de-borja/">San Francisco de Borja</a> · <a href="/san-francisco-javier/">San Francisco Javier</a> · <a href="/san-frutos/">San Frutos</a> · <a href="/san-ignacio-de-loyola/">San Ignacio de Loyola</a> · <a href="/san-ildefonso-de-toledo/">San Ildefonso de Toledo</a> · <a href="/san-isidoro-de-sevilla/">San Isidoro de Sevilla</a> · <a href="/san-isidro-labrador/">San Isidro Labrador</a> · <a href="/san-jaime-hilario-barbal/">San Jaime Hilario Barbal</a> · <a href="/san-jose/">San José, 19 de marzo</a> · <a href="/san-jose-maria-rubio/">San José María Rubio</a> · <a href="/san-jose-pignatelli/">San José Pignatelli</a> · <a href="/san-juan-de-avila/">San Juan de Ávila</a> · <a href="/san-juan-de-la-cruz/">San Juan de la Cruz</a> · <a href="/san-juan-de-sahagun/">San Juan de Sahagún</a> · <a href="/san-leandro-de-sevilla/">San Leandro de Sevilla</a> · <a href="/san-lesmes/">San Lesmes</a> · <a href="/san-olegario/">San Olegario</a> · <a href="/san-pedro-nolasco/">San Pedro Nolasco</a> · <a href="/san-pedro-poveda/">San Pedro Poveda</a> · <a href="/san-perfecto/">San Perfecto</a> · <a href="/san-raimundo-de-fitero/">San Raimundo de Fitero</a> · <a href="/san-rosendo/">San Rosendo</a> · <a href="/san-vicente-ferrer/">San Vicente Ferrer</a> · <a href="/santa-angela-de-la-cruz/">Santa Ángela de la Cruz</a> · <a href="/santa-aurea-de-cordoba/">Santa Áurea de Córdoba</a> · <a href="/santa-casilda/">Santa Casilda</a> · <a href="/santa-eulalia-de-barcelona/">Santa Eulalia de Barcelona</a> · <a href="/santa-eulalia-de-merida/">Santa Eulalia de Mérida</a> · <a href="/santa-maria-josefa-del-corazon-de-jesus/">Santa María Josefa del Corazón de Jesús</a> · <a href="/santa-maria-micaela-del-santisimo-sacramento/">Santa María Micaela del Santísimo Sacramento</a> · <a href="/santa-oria/">Santa Oria</a> · <a href="/santa-paula-montal/">Santa Paula Montal</a> · <a href="/santa-teresa-de-jesus/">Santa Teresa de Jesús</a> · <a href="/santa-teresa-de-jesus-jornet/">Santa Teresa de Jesús Jornet</a> · <a href="/santiago-apostol/">Santiago Apóstol y el Camino de Santiago</a> · <a href="/santo-domingo-de-la-calzada/">Santo Domingo de la Calzada</a> · <a href="/santo-domingo-de-silos/">Santo Domingo de Silos</a> · <a href="/santo-tomas-de-villanueva/">Santo Tomás de Villanueva</a> · <a href="/santos-emeterio-y-celedonio/">Santos Emeterio y Celedonio</a> · <a href="/virgen-de-begona/">la Virgen de Begoña</a> · <a href="/virgen-de-covadonga/">la Virgen de Covadonga, la Santina</a> · <a href="/virgen-de-guadalupe-de-extremadura/">la Virgen de Guadalupe de Extremadura</a> · <a href="/virgen-de-la-almudena/">la Virgen de la Almudena</a> · <a href="/virgen-de-la-candelaria/">la Virgen de la Candelaria, patrona de Canarias</a> · <a href="/virgen-de-la-esperanza/">Nuestra Señora de la Esperanza</a> · <a href="/virgen-de-la-fuensanta/">la Virgen de la Fuensanta</a> · <a href="/virgen-de-la-merced/">la Virgen de la Merced</a> · <a href="/virgen-de-la-paloma/">la Virgen de la Paloma</a> · <a href="/virgen-de-las-angustias-de-granada/">la Virgen de las Angustias</a> · <a href="/virgen-de-los-desamparados/">la Virgen de los Desamparados</a> · <a href="/virgen-de-los-reyes/">la Virgen de los Reyes</a> · <a href="/virgen-de-montserrat/">la Virgen de Montserrat, la Moreneta</a> · <a href="/virgen-del-pilar/">la Virgen del Pilar</a> · <a href="/virgen-del-rocio/">la Virgen del Rocío</a>.</p>
+  <p><b>Para conocerla:</b> <a href="/liturgia-de-las-horas/">qué es la Liturgia de las Horas y cómo se reza</a> · los tiempos litúrgicos: <a href="/adviento/">Adviento</a>, <a href="/navidad/">Navidad</a>, <a href="/cuaresma/">Cuaresma</a>, <a href="/semana-santa/">Semana Santa</a>, <a href="/pascua/">Pascua</a>, <a href="/tiempo-ordinario/">Tiempo ordinario</a> · <a href="/todos-los-santos/">Todos los Santos</a> · <a href="/difuntos/">Fieles Difuntos</a> · <a href="/monasterios-y-comunidades/">monasterios y comunidades: vuestra liturgia en Salmodiando</a> · <a href="/sobre-el-autor/">sobre el autor</a></p>
+</details></div><template id="seo-portada-tpl"><details class="seo-portada">
+  <summary>Qué es Salmodiando</summary>
+  <h2>Liturgia de las Horas de hoy</h2>
+  <p>Salmodiando es la Liturgia de las Horas completa de cada día, con el calendario litúrgico al día: el Oficio de lectura, Laudes, la Hora intermedia, Vísperas y Completas. También las Vigilias monásticas a las 5 de la mañana, con los salmos que rezan los monjes. Gratis y sin registro. Lo tuyo se guarda en tu dispositivo o en tu propio Google Drive, nunca en el nuestro.</p>
+  <p><b>Rezar hoy:</b> <a href="/oficio-de-lectura-hoy/">Oficio de lectura</a> · <a href="/laudes-hoy/">Laudes de hoy</a> · Hora intermedia (<a href="/tercia-hoy/">Tercia</a>, <a href="/sexta-hoy/">Sexta</a>, <a href="/nona-hoy/">Nona</a>) · <a href="/visperas-hoy/">Vísperas de hoy</a> · <a href="/completas-hoy/">Completas de hoy</a> · <a href="/vigilias">Vigilias</a> · <a href="/lecturas-hoy/">Lecturas y Evangelio de hoy</a> · <a href="/santo-de-hoy/">Santo de hoy</a></p>
+  <p><b>En tu lengua:</b> la Liturgia de las Horas también en valenciano, catalán, gallego y euskera (salmos, cánticos, lecturas e himnos), y la Biblia en esas lenguas y en castellano, que eliges dentro de cada hora. Las oraciones de la Misa, las velas y las oraciones del ánimo se rezan también en las cuatro lenguas.</p>
+  <p><b>Salmos en valenciano, catalán, gallego y euskera:</b> los salmos y los cánticos del Antiguo y del Nuevo Testamento que se rezan cada día, en <i>valencià</i>, <i>català</i>, <i>galego</i> y <i>euskara</i>, con la Biblia de Salmodiando. Cada hora lleva sus salmos, cánticos y lecturas en la lengua que elijas. Con la misma elección se rezan los salmos y las lecturas de los oficios ortodoxos.</p>
+  <p><b>Liturgia ortodoxa:</b> los oficios de la tradición bizantina de cada día (Completas, Medianoche y Maitines, con la Gran Doxología según el rango de la fiesta) y los salmos tal como los reza la Iglesia ortodoxa.</p>
+  <p><b>El Rosario y otras oraciones:</b> <a href="/rosario/">el Santo Rosario</a> con los misterios del día, cuenta a cuenta · <a href="/angelus/">el Ángelus</a> · <a href="/coronilla-divina-misericordia/">la Coronilla de la Divina Misericordia</a> · <a href="/oraciondejesus/">la Oración de Jesús</a> · <a href="/via-crucis/">el Vía Crucis</a> · <a href="/lectio-divina/">la Lectio divina</a> · <a href="/misteriosdejesus/">los Misterios de Jesús</a> · salmos para rezar: <a href="/salmo-23/">23</a>, <a href="/salmo-91/">91</a>, <a href="/salmo-121/">121</a>, <a href="/salmo-131/">131</a>, <a href="/salmo-139/">139</a> · <a href="/oraciones/">todas las oraciones</a></p>
+  <p><b>Todos los salmos para rezar:</b> uno a uno, con una explicación sencilla: <a href="/salmo-1/">1</a>, <a href="/salmo-2/">2</a>, <a href="/salmo-3/">3</a>, <a href="/salmo-4/">4</a>, <a href="/salmo-5/">5</a>, <a href="/salmo-6/">6</a>, <a href="/salmo-7/">7</a>, <a href="/salmo-8/">8</a>, <a href="/salmo-9/">9</a>, <a href="/salmo-10/">10</a>, <a href="/salmo-11/">11</a>, <a href="/salmo-12/">12</a>, <a href="/salmo-13/">13</a>, <a href="/salmo-14/">14</a>, <a href="/salmo-15/">15</a>, <a href="/salmo-17/">17</a>, <a href="/salmo-18/">18</a>, <a href="/salmo-19/">19</a>, <a href="/salmo-21/">21</a>, <a href="/salmo-22/">22</a>, <a href="/salmo-23/">23</a>, <a href="/salmo-24/">24</a>, <a href="/salmo-25/">25</a>, <a href="/salmo-26/">26</a>, <a href="/salmo-27/">27</a>, <a href="/salmo-28/">28</a>, <a href="/salmo-29/">29</a>, <a href="/salmo-31/">31</a>, <a href="/salmo-33/">33</a>, <a href="/salmo-34/">34</a>, <a href="/salmo-35/">35</a>, <a href="/salmo-36/">36</a>, <a href="/salmo-37/">37</a>, <a href="/salmo-38/">38</a>, <a href="/salmo-39/">39</a>, <a href="/salmo-41/">41</a>, <a href="/salmo-43/">43</a>, <a href="/salmo-44/">44</a>, <a href="/salmo-45/">45</a>, <a href="/salmo-46/">46</a>, <a href="/salmo-51/">51</a>, <a href="/salmo-91/">91</a>, <a href="/salmo-103/">103</a>, <a href="/salmo-121/">121</a>, <a href="/salmo-131/">131</a>, <a href="/salmo-139/">139</a>. Los salmos de cada hora se rezan también en valenciano, catalán, gallego y euskera.</p>
+  <p><b>Novenas:</b> <a href="/novenas/">todas las novenas</a>, día a día, a la Virgen, a san José, al Espíritu Santo, al Sagrado Corazón, a santos como san Judas Tadeo, santa Rita o san Antonio, de Navidad y por los fieles difuntos · <a href="/que-es-una-novena/">qué es una novena</a>.</p>
+  <p><b>Santos y calendario:</b> <a href="/santo-de-hoy/">el santo de hoy</a> · <a href="/leccionarios/calendario/">calendario litúrgico</a> · <a href="/colores-liturgicos/">los colores litúrgicos</a> · <a href="/el-ano-liturgico-de-un-vistazo/">el año litúrgico de un vistazo</a> · <a href="/de-donde-sale-cada-texto/">de dónde sale cada texto</a>.</p>
+  <p><b>La Misa:</b> <a href="/partes-de-la-misa/">las partes de la Misa</a> · <a href="/gestos-y-posturas-en-la-misa/">gestos y posturas</a> · <a href="/por-que-cambian-las-lecturas-de-la-misa/">por qué cambian las lecturas</a> · <a href="/lecturas-hoy/">lecturas y Evangelio de hoy</a> · <a href="/que-es-la-adoracion-eucaristica/">la adoración eucarística</a> · <a href="/que-es-una-vigilia/">la vigilia</a> · <a href="/exequias/">las exequias</a>.</p>
+  <p><b>Cómo rezan otros:</b> <a href="/como-rezan-los-benedictinos/">los benedictinos</a>, <a href="/como-rezan-los-carmelitas/">los carmelitas</a>, <a href="/como-rezan-los-cartujos/">los cartujos</a>, <a href="/como-rezan-los-cistercienses-y-trapenses/">los cistercienses y trapenses</a> y <a href="/como-rezan-los-dominicos/">los dominicos</a> · <a href="/ritos-de-oriente-y-occidente/">los ritos de Oriente y de Occidente</a>, con la liturgia ortodoxa.</p>
+  <p><b>La Biblia:</b> <a href="/biblia-de-salmodiando/">la Biblia de Salmodiando</a>, en castellano, valenciano, catalán, gallego, euskera e inglés, para leer capítulo a capítulo y en paralelo · <a href="/glosario-de-la-biblia/">glosario de la Biblia</a> · <a href="/lectio-divina/">lectio divina</a>.</p>
+  <p><b>Para niños y familias:</b> <a href="/horas-ninos/">las horas para niños</a> · <a href="/ninos/">historias de la Biblia para niños</a>.</p>
+  <p><b>Guías y dudas:</b> <a href="/articulos/">artículos</a> · <a href="/preguntas-frecuentes/">preguntas frecuentes</a>.</p>
+  <p><b>Rezar con otros:</b> entra en una <a href="/rezar-juntos-online/">sala abierta</a> y reza a la vez con quien esté, a dos coros y sin nombres, a horas fijas o en cualquier momento del día. <a href="/encender-una-vela/">Enciende una vela</a> por tu intención para que otros puedan rezar por ella. <a href="/rezar-el-rosario-online/">Reza el Rosario online</a> con otros. Únete a <a href="/lampara/">la cadena de oración que nunca se apaga</a>.</p>
+  <p><b>Devociones de España:</b> <a href="/beato-marcelo-spinola/">Beato Marcelo Spínola</a> · <a href="/belenes-en-espana/">el belén en España</a> · <a href="/cristo-de-la-laguna/">el Santísimo Cristo de La Laguna</a> · <a href="/cristo-de-medinaceli/">Jesús de Medinaceli</a> · <a href="/esperanza-de-triana/">la Esperanza de Triana</a> · <a href="/esperanza-macarena/">la Esperanza Macarena</a> · <a href="/inmaculada-concepcion/">la Inmaculada Concepción, patrona de España</a> · <a href="/martires-del-siglo-xx-en-espana/">Santos Pedro Poveda, Inocencio de la Inmaculada y compañeros</a> · <a href="/monasterios-con-hospederia-en-espana/">Monasterios de España con hospedería</a> · <a href="/reyes-magos-en-espana/">Los Reyes Magos en España</a> · <a href="/san-anton/">San Antón, el padre de los monjes</a> · <a href="/san-beato-de-liebana/">San Beato de Liébana</a> · <a href="/san-braulio/">San Braulio</a> · <a href="/san-cucufate/">San Cucufate</a> · <a href="/san-eladio-de-toledo/">San Eladio de Toledo</a> · <a href="/san-eulogio-de-cordoba/">San Eulogio de Córdoba</a> · <a href="/san-fermin/">San Fermín, el santo de Pamplona</a> · <a href="/san-fernando-iii/">San Fernando III</a> · <a href="/san-francisco-de-borja/">San Francisco de Borja</a> · <a href="/san-francisco-javier/">San Francisco Javier</a> · <a href="/san-frutos/">San Frutos</a> · <a href="/san-ignacio-de-loyola/">San Ignacio de Loyola</a> · <a href="/san-ildefonso-de-toledo/">San Ildefonso de Toledo</a> · <a href="/san-isidoro-de-sevilla/">San Isidoro de Sevilla</a> · <a href="/san-isidro-labrador/">San Isidro Labrador</a> · <a href="/san-jaime-hilario-barbal/">San Jaime Hilario Barbal</a> · <a href="/san-jose/">San José, 19 de marzo</a> · <a href="/san-jose-maria-rubio/">San José María Rubio</a> · <a href="/san-jose-pignatelli/">San José Pignatelli</a> · <a href="/san-juan-de-avila/">San Juan de Ávila</a> · <a href="/san-juan-de-la-cruz/">San Juan de la Cruz</a> · <a href="/san-juan-de-sahagun/">San Juan de Sahagún</a> · <a href="/san-leandro-de-sevilla/">San Leandro de Sevilla</a> · <a href="/san-lesmes/">San Lesmes</a> · <a href="/san-olegario/">San Olegario</a> · <a href="/san-pedro-nolasco/">San Pedro Nolasco</a> · <a href="/san-pedro-poveda/">San Pedro Poveda</a> · <a href="/san-perfecto/">San Perfecto</a> · <a href="/san-raimundo-de-fitero/">San Raimundo de Fitero</a> · <a href="/san-rosendo/">San Rosendo</a> · <a href="/san-vicente-ferrer/">San Vicente Ferrer</a> · <a href="/santa-angela-de-la-cruz/">Santa Ángela de la Cruz</a> · <a href="/santa-aurea-de-cordoba/">Santa Áurea de Córdoba</a> · <a href="/santa-casilda/">Santa Casilda</a> · <a href="/santa-eulalia-de-barcelona/">Santa Eulalia de Barcelona</a> · <a href="/santa-eulalia-de-merida/">Santa Eulalia de Mérida</a> · <a href="/santa-maria-josefa-del-corazon-de-jesus/">Santa María Josefa del Corazón de Jesús</a> · <a href="/santa-maria-micaela-del-santisimo-sacramento/">Santa María Micaela del Santísimo Sacramento</a> · <a href="/santa-oria/">Santa Oria</a> · <a href="/santa-paula-montal/">Santa Paula Montal</a> · <a href="/santa-teresa-de-jesus/">Santa Teresa de Jesús</a> · <a href="/santa-teresa-de-jesus-jornet/">Santa Teresa de Jesús Jornet</a> · <a href="/santiago-apostol/">Santiago Apóstol y el Camino de Santiago</a> · <a href="/santo-domingo-de-la-calzada/">Santo Domingo de la Calzada</a> · <a href="/santo-domingo-de-silos/">Santo Domingo de Silos</a> · <a href="/santo-tomas-de-villanueva/">Santo Tomás de Villanueva</a> · <a href="/santos-emeterio-y-celedonio/">Santos Emeterio y Celedonio</a> · <a href="/virgen-de-begona/">la Virgen de Begoña</a> · <a href="/virgen-de-covadonga/">la Virgen de Covadonga, la Santina</a> · <a href="/virgen-de-guadalupe-de-extremadura/">la Virgen de Guadalupe de Extremadura</a> · <a href="/virgen-de-la-almudena/">la Virgen de la Almudena</a> · <a href="/virgen-de-la-candelaria/">la Virgen de la Candelaria, patrona de Canarias</a> · <a href="/virgen-de-la-esperanza/">Nuestra Señora de la Esperanza</a> · <a href="/virgen-de-la-fuensanta/">la Virgen de la Fuensanta</a> · <a href="/virgen-de-la-merced/">la Virgen de la Merced</a> · <a href="/virgen-de-la-paloma/">la Virgen de la Paloma</a> · <a href="/virgen-de-las-angustias-de-granada/">la Virgen de las Angustias</a> · <a href="/virgen-de-los-desamparados/">la Virgen de los Desamparados</a> · <a href="/virgen-de-los-reyes/">la Virgen de los Reyes</a> · <a href="/virgen-de-montserrat/">la Virgen de Montserrat, la Moreneta</a> · <a href="/virgen-del-pilar/">la Virgen del Pilar</a> · <a href="/virgen-del-rocio/">la Virgen del Rocío</a>.</p>
+  <p><b>Para conocerla:</b> <a href="/liturgia-de-las-horas/">qué es la Liturgia de las Horas y cómo se reza</a> · los tiempos litúrgicos: <a href="/adviento/">Adviento</a>, <a href="/navidad/">Navidad</a>, <a href="/cuaresma/">Cuaresma</a>, <a href="/semana-santa/">Semana Santa</a>, <a href="/pascua/">Pascua</a>, <a href="/tiempo-ordinario/">Tiempo ordinario</a> · <a href="/todos-los-santos/">Todos los Santos</a> · <a href="/difuntos/">Fieles Difuntos</a> · <a href="/monasterios-y-comunidades/">monasterios y comunidades: vuestra liturgia en Salmodiando</a> · <a href="/sobre-el-autor/">sobre el autor</a></p>
+</details></template>
+  <div id="loading" class="loading" role="status">
+    <span class="spinner" aria-hidden="true"></span>
+    <span id="loading-text">Preparando la oración…</span>
+    <a id="loading-ya" class="loading-ya" href="/" hidden></a>
+  </div>
+  <div class="page-footer">
+    <div class="page-footer-row">
+      <a href="/acerca/legal">Aviso legal</a>
+      <span aria-hidden="true">·</span>
+      <a href="/acerca/privacidad">Política de privacidad</a>
+    </div>
+  </div>
+</main>
+
+<div class="bottom-dock" id="bottom-dock">
+  <nav class="tabbar" id="tabbar" aria-label="Secciones">
+    <a href="/hoy" class="tab" data-tab="hoy" data-reset-today aria-label="Hoy">
+      <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6zm7 1.5L18.5 9H13V3.5zM8 12h8v2H8v-2zm0 4h8v2H8v-2z"/></svg>
+      <span class="tab-label">Hoy</span>
+    </a>
+    <button type="button" class="tab tab-action" id="tab-scroll" data-tab="scroll" aria-label="Que el texto avance con tu voz">
+      <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M9 13c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4zm6.08-7.95c.84 1.18.84 2.71 0 3.89l1.68 1.69c2.02-2.02 2.02-5.07 0-7.27l-1.68 1.69zM20.07 2l-1.63 1.63c2.77 3.02 2.77 7.56 0 10.74L20.07 16c3.9-3.89 3.91-9.95 0-14z"/></svg>
+      <span class="tab-label">Con tu voz</span>
+    </button>
+    <!-- Las herramientas del rezo como en Rezar hoy (Ramón, 14-nov-2026: «replica este modelo»): avance, Audio, Música,
+         pantalla completa y «Más» (pantalla negra, letra). La voz y su velocidad, en la cajita de «Audio». -->
+    <button type="button" class="speed-chip dock-pill" id="as-speed-chip" aria-label="Elegir cómo avanza el texto"></button>
+    <button type="button" class="tab tab-action dock-pill" id="tab-audio" data-tab="audio" aria-label="Escuchar esta hora en voz alta">
+      <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M3 10v4h4l5 5V5L7 10H3zm13.5 2c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.26 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+      <span class="tab-label">Audio</span>
+    </button>
+    <button type="button" class="tab tab-action dock-pill" id="tab-musica" aria-label="Música de fondo">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+      <span class="tab-label">Música</span>
+    </button>
+    <button type="button" class="tab tab-action dock-pill tab-pc" id="tab-pc" aria-label="Pantalla completa" title="Pantalla completa">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+    </button>
+    <button type="button" class="tab tab-action dock-pill" id="tab-mas" aria-label="Más opciones" aria-haspopup="true" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg>
+    </button>
+  </nav>
+  <div class="dock-mas" id="dock-mas" role="dialog" aria-label="Más opciones" hidden>
+    <p class="dock-mas-t">Más opciones</p>
+    <!-- «Pantalla negra», como en Frasly Music (Ramón, 29-oct-2026). -->
+    <button type="button" class="dock-mas-op" id="tab-negra">Pantalla negra<small>la pantalla se ve negra y la lectura sigue; para volver, toca la pantalla</small></button>
+    <button type="button" class="dock-mas-op" data-dock-letra>Letra, fondo y pantalla</button>
+  </div>
+  <!-- «Audio» abre su cajita: escuchar, la voz y la velocidad (Ramón, 15-nov-2026, opción A de la maqueta: «elegir voz de
+       lectura y la velocidad debería estar en audio o nadie se entera»). Mientras lee, «Audio» pasa a «Parar». -->
+  <div class="dock-mas dock-audio" id="dock-audio" role="dialog" aria-label="Audio" hidden>
+    <p class="dock-mas-t">Audio</p>
+    <button type="button" class="btn primary dock-audio-escuchar" id="dock-audio-escuchar">&#9654; Escuchar</button>
+    <label class="dock-audio-fila">Voz
+      <select id="dock-voice-select" class="dock-voice-select" aria-label="Elegir voz de lectura"></select>
+    </label>
+    <label class="dock-audio-fila">Velocidad <span class="dock-audio-vel-n" id="dock-voz-vel-n">0,95</span>
+      <input type="range" id="dock-voz-vel" min="0.6" max="1.4" step="0.05" value="0.95" aria-label="Velocidad de la voz">
+    </label>
+    <div class="dock-audio-botones"><button type="button" class="btn" id="dock-voz-probar">Probar la voz</button><button type="button" class="btn" id="dock-audio-cerrar">Cerrar</button></div>
+  </div>
+</div>
+
+<template id="tpl-hour-card">
+  <a class="hour-card" href="/hora/__id__">
+    <div class="hour-card-head">
+      <span class="hour-name">__name__</span>
+      <span class="hour-time">__time__</span>
+      <span class="hour-check" data-check="__id__" title="Rezada">&#10003;</span>
+    </div>
+    <div class="hour-card-body">
+      <div class="hour-ant" data-ant="__id__">…</div>
+    </div>
+  </a>
+</template>
+
+<script src="lib/flags.js?v=fcd3e0747280"></script>
+<script defer src="lib/nucleo.js?v=7569039f382b"></script>
+<!-- Los dos contadores de visitas (GoatCounter y el propio), sin cargar código de fuera: ver lib/contador.js. -->
+<!-- Mando de los vídeos de YouTube por postMessage, sin cargar código de YouTube: ver lib/ytmando.js. -->
+<script defer src="app.js?v=9449ae724729"></script>
+</body>
+</html>
